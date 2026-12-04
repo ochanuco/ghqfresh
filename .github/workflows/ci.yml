@@ -16,3 +16,12 @@ concurrency:
 jobs:
   ci:
     uses: ochanuco/.github/.github/workflows/go.yml@ddb8e656d5e975d255c122b0090df4efcb7a5cae # v1.8.0
+
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ochanuco/.github/actions/docs-lint@20e44d99884ce3131f8c6bb8456a598573d304e8 # v1.10.0
